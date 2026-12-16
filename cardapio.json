@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-16-1",
- "titulo": "cardápio inicial",
+ "versao": "2026-12-17-teste",
+ "titulo": "quinta 17/12 (teste)",
  "produtos": [
   {
    "id": "agua",
@@ -28,49 +28,50 @@
    "nome": "Café",
    "preco": 3,
    "cat": "bebida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "suco",
    "nome": "Suco",
    "preco": 5,
    "cat": "bebida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "coxinha",
    "nome": "Coxinha",
    "preco": 12,
    "cat": "comida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "salgado",
    "nome": "Salgado",
    "preco": 8,
    "cat": "comida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "sanduiche",
    "nome": "Sanduíche",
    "preco": 8,
    "cat": "comida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "bolo",
    "nome": "Bolo (fatia)",
    "preco": 12,
    "cat": "comida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "feijoada",
    "nome": "Feijoada",
    "preco": 30,
    "cat": "comida",
-   "ativo": true
+   "ativo": false
   }
- ]
+ ],
+ "aviso": "Cardápio de quinta 17/12: 10 águas e 5 refrigerantes (Coca-Cola e São Geraldo). Sem comidas."
 }

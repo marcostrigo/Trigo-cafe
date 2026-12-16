@@ -110,6 +110,7 @@ td.r,th.r{text-align:right}
 
   <!-- Vender -->
   <section id="vVender" class="hide">
+    <div id="avisoCard" class="warn hide"></div>
     <h3>Bebidas</h3>
     <div class="grid" id="gBeb"></div>
     <h3>Comidas</h3>
@@ -243,7 +244,7 @@ td.r,th.r{text-align:right}
 <script src="jspdf.min.js" defer></script>
 <script>
 {
-const APPV = '1.2';
+const APPV = '1.3';
 const PRODUTOS_PADRAO = [
   {id:'agua',nome:'Água',preco:3,cat:'bebida',ativo:true},
   {id:'coca',nome:'Coca-Cola',preco:4,cat:'bebida',ativo:true},
@@ -351,9 +352,10 @@ async function aparelhoId(){ let a = await kvGet('aparelho'); if (!a) { a = 'A-'
 /* ---------- vender ---------- */
 function renderVender(){
   const btn = p => `<button class="prod ${carrinho[p.id]?'sel':''}" data-p="${esc(p.id)}" type="button">${esc(p.nome)}<b>${brl(p.preco)}</b>${carrinho[p.id]?`<span class="n">${carrinho[p.id].qtd}</span>`:''}</button>`;
+  $('avisoCard').classList.toggle('hide', !cfg.avisoCardapio); $('avisoCard').textContent = cfg.avisoCardapio || '';
   const at = prods().filter(p=>p.ativo);
   $('gBeb').innerHTML = at.filter(p=>p.cat==='bebida').map(btn).join('') || '<p class="muted">Nenhuma bebida cadastrada</p>';
-  $('gCom').innerHTML = at.filter(p=>p.cat!=='bebida').map(btn).join('') + '<button class="prod outro" data-p="__outro" type="button">Outro item<b>digitar</b></button>';
+  $('gCom').innerHTML = (at.filter(p=>p.cat!=='bebida').map(btn).join('') || '<p class="muted" style="grid-column:1/-1;margin:0">Sem comidas hoje</p>') + '<button class="prod outro" data-p="__outro" type="button">Outro item<b>digitar</b></button>';
   renderCarrinho();
 }
 function totalCarrinho(){ return r2(Object.values(carrinho).reduce((s,i)=>s+i.preco*i.qtd,0)); }
@@ -692,7 +694,7 @@ async function buscarCardapio(){
     const c = await r.json(); if (!c || !Array.isArray(c.produtos) || !c.versao) return;
     if (cfg.versaoCardapio === c.versao) return;
     cfg.produtos = c.produtos.map(p=>({id:String(p.id), nome:String(p.nome), preco:Number(p.preco)||0, cat:p.cat==='bebida'?'bebida':'comida', ativo:p.ativo!==false}));
-    cfg.versaoCardapio = c.versao; await salvarCfg();
+    cfg.avisoCardapio = c.aviso || '';     cfg.versaoCardapio = c.versao; await salvarCfg();
     toast('Cardápio atualizado' + (c.titulo ? ': ' + c.titulo : ''));
     if (viewAtual==='vVender') renderVender(); if (viewAtual==='vAdmin') renderAdmin();
   } catch(err) {}
