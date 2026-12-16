@@ -1,0 +1,76 @@
+{
+ "versao": "2026-12-16-1",
+ "titulo": "cardápio inicial",
+ "produtos": [
+  {
+   "id": "agua",
+   "nome": "Água",
+   "preco": 3,
+   "cat": "bebida",
+   "ativo": true
+  },
+  {
+   "id": "coca",
+   "nome": "Coca-Cola",
+   "preco": 4,
+   "cat": "bebida",
+   "ativo": true
+  },
+  {
+   "id": "sg",
+   "nome": "São Geraldo",
+   "preco": 4,
+   "cat": "bebida",
+   "ativo": true
+  },
+  {
+   "id": "cafe",
+   "nome": "Café",
+   "preco": 3,
+   "cat": "bebida",
+   "ativo": true
+  },
+  {
+   "id": "suco",
+   "nome": "Suco",
+   "preco": 5,
+   "cat": "bebida",
+   "ativo": true
+  },
+  {
+   "id": "coxinha",
+   "nome": "Coxinha",
+   "preco": 12,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
+   "id": "salgado",
+   "nome": "Salgado",
+   "preco": 8,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
+   "id": "sanduiche",
+   "nome": "Sanduíche",
+   "preco": 8,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
+   "id": "bolo",
+   "nome": "Bolo (fatia)",
+   "preco": 12,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
+   "id": "feijoada",
+   "nome": "Feijoada",
+   "preco": 30,
+   "cat": "comida",
+   "ativo": true
+  }
+ ]
+}

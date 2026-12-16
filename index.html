@@ -243,7 +243,7 @@ td.r,th.r{text-align:right}
 <script src="jspdf.min.js" defer></script>
 <script>
 {
-const APPV = '1.1';
+const APPV = '1.2';
 const PRODUTOS_PADRAO = [
   {id:'agua',nome:'Água',preco:3,cat:'bebida',ativo:true},
   {id:'coca',nome:'Coca-Cola',preco:4,cat:'bebida',ativo:true},
@@ -564,7 +564,7 @@ async function gerarRelatorio(s, vs){
   }
   // dados para o Claude (metadados)
   const dados = {app:'trigo-cafe-vendas', v:APPV, sessao:{vendedor:s.vendedor, data:s.data, culto:s.culto, troco:s.troco||0, contado:s.contado??null, obs:s.obsFech||'', aparelho:s.aparelho||''},
-    precos: prods().map(p=>({n:p.nome,p:p.preco,a:p.ativo})),
+    precos: prods().map(p=>({n:p.nome,p:p.preco,a:p.ativo})), cardapio: cfg.versaoCardapio||'',
     vendas: ord.map(v=>({n:numero[v.id], vd:v.vendedor||s.vendedor, ap:v.aparelho||s.aparelho||'', h:new Date(v.ts).toISOString(), f:v.forma, t:v.total, vt:v.valorTabela, i:v.itens.map(i=>[i.nome,i.qtd,i.preco]), pg:v.pagador||'', cp:v.cortesiaPara||'', o:v.obs||'', foto:!!v.foto, c:!!v.cancelada, m:v.motivo||''})),
     entradas: entradas.map(e=>({id:e.id, d:e.data, n:e.nome, q:e.qtd, c:e.custo, f:e.forn||'', o:e.obs||'', foto:!!e.foto}))};
   doc.setProperties({title:`Trigo Café vendas ${s.vendedor} ${dataBR(s.data)}`, subject:'trigo-cafe-vendas', keywords: JSON.stringify(dados), creator:'Trigo Café Vendas'});
@@ -685,6 +685,19 @@ async function verLinkCfg(){
   } catch(err) { toast('Link de preços inválido'); }
 }
 
+/* ---------- cardápio do dia publicado pelo Marcos (cardapio.json) ---------- */
+async function buscarCardapio(){
+  try {
+    const r = await fetch('cardapio.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) return;
+    const c = await r.json(); if (!c || !Array.isArray(c.produtos) || !c.versao) return;
+    if (cfg.versaoCardapio === c.versao) return;
+    cfg.produtos = c.produtos.map(p=>({id:String(p.id), nome:String(p.nome), preco:Number(p.preco)||0, cat:p.cat==='bebida'?'bebida':'comida', ativo:p.ativo!==false}));
+    cfg.versaoCardapio = c.versao; await salvarCfg();
+    toast('Cardápio atualizado' + (c.titulo ? ': ' + c.titulo : ''));
+    if (viewAtual==='vVender') renderVender(); if (viewAtual==='vAdmin') renderAdmin();
+  } catch(err) {}
+}
+
 /* ---------- partida ---------- */
 (async () => {
   try { dbh = await openDB(); } catch(err) { document.querySelector('main').innerHTML = '<div class="warn">Este navegador não deixa o app guardar dados. Abra o link no Chrome (Android) ou Safari (iPhone), fora da janela anônima.</div>'; return; }
@@ -695,6 +708,8 @@ async function verLinkCfg(){
   if (sessao) { vendas = await vendasDe(sessao.id); hdr(); show('vVender'); } else await telaSetup();
   await verLinkCfg();
   addEventListener('hashchange', verLinkCfg);
+  buscarCardapio();
+  addEventListener('online', buscarCardapio);
   if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 }
