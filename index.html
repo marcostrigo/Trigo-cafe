@@ -167,18 +167,18 @@ td.r,th.r{text-align:right}
       <p class="muted" id="fEsperado"></p>
       <label for="fObs">Observações do fechamento</label>
       <textarea id="fObs" rows="3" placeholder="Ex.: 2 águas quebradas, sobrou 5 coxinhas"></textarea>
-      <button class="btn gold" id="btnRel" type="button">Gerar relatório e enviar</button>
-      <p class="muted">O relatório sai em PDF com as fotos dos comprovantes. Mande para o Marcos pelo WhatsApp.</p>
+      <button class="btn gold" id="btnRel" type="button">Enviar relatório para o Marcos</button>
+      <p class="muted">Gera um PDF com as suas vendas e as fotos dos comprovantes. Toque em "Enviar (WhatsApp)" e escolha o Marcos.</p>
     </div>
-    <div class="box">
-      <h3 style="margin-top:0">Equipe</h3>
+    <details class="box">
+      <summary class="muted">Juntar as vendas da equipe num celular só (opcional)</summary>
       <button class="btn line" id="btnEnviarCesar" type="button">Enviar minhas vendas para o Cesar</button>
       <p class="muted">Para quem vendeu no próprio celular: gera um arquivo para mandar ao Cesar pelo WhatsApp.</p>
       <button class="btn line" id="btnImportar" type="button">Juntar vendas da equipe (Cesar)</button>
       <input id="impIn" type="file" accept=".txt,.json,text/plain,application/json" multiple class="hide">
       <p class="muted">Para o Cesar: escolha os arquivos que a equipe mandou. As vendas entram no relatório unificado.</p>
-      <div id="equipeLista"></div>
-    </div>
+    </details>
+    <div id="equipeLista"></div>
     <button class="btn red" id="btnNovo" type="button">Encerrar e começar novo culto</button>
     <div class="box" id="anteriores"></div>
   </section>
@@ -244,7 +244,7 @@ td.r,th.r{text-align:right}
 <script src="jspdf.min.js" defer></script>
 <script>
 {
-const APPV = '1.3';
+const APPV = '1.4';
 const PRODUTOS_PADRAO = [
   {id:'agua',nome:'Água',preco:3,cat:'bebida',ativo:true},
   {id:'coca',nome:'Coca-Cola',preco:4,cat:'bebida',ativo:true},
