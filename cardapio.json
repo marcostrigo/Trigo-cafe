@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-17-quinta-2",
+ "versao": "2026-12-17-quinta-3",
  "titulo": "quinta 17/12",
  "aviso": "Quinta 17/12: 12 marmitas (só com refri), 10 coxinhas e 10 brownies (avulso ou com refri). No combo e nas balas, o app pergunta o refri ou o sabor.",
  "produtos": [
@@ -97,7 +97,7 @@
   {
    "id": "trident",
    "nome": "Trident",
-   "preco": 3,
+   "preco": 3.5,
    "cat": "bomboniere",
    "ativo": true,
    "opcoes": [
