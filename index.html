@@ -100,7 +100,7 @@ td.r,th.r{text-align:right}
       <input id="sData" type="date">
       <label for="sCulto">Culto</label>
       <select id="sCulto">
-        <option>Domingo manhã</option><option>Domingo noite</option><option>Quarta-feira</option><option>Sábado</option><option>Evento especial</option>
+        <option>Domingo manhã</option><option>Domingo noite</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sábado</option><option>Evento especial</option>
       </select>
       <label for="sTroco">Dinheiro que já estava no caixa (troco inicial)</label>
       <input id="sTroco" inputmode="decimal" placeholder="0,00">
@@ -247,7 +247,7 @@ td.r,th.r{text-align:right}
 <script src="jspdf.min.js" defer></script>
 <script>
 {
-const APPV = '1.5';
+const APPV = '1.6';
 const PRODUTOS_PADRAO = [
   {id:'agua',nome:'Água',preco:3,cat:'bebida',ativo:true},
   {id:'coca',nome:'Coca-Cola',preco:4,cat:'bebida',ativo:true},
@@ -338,7 +338,7 @@ async function telaSetup(){
   const perfil = await kvGet('perfil') || {};
   $('sNome').value = perfil.nome || '';
   $('sData').value = hojeISO();
-  const dow = new Date().getDay(); $('sCulto').value = dow===0 ? (new Date().getHours()<15?'Domingo manhã':'Domingo noite') : dow===3 ? 'Quarta-feira' : dow===6 ? 'Sábado' : 'Evento especial';
+  const dow = new Date().getDay(); $('sCulto').value = dow===0 ? (new Date().getHours()<15?'Domingo manhã':'Domingo noite') : dow===3 ? 'Quarta-feira' : dow===4 ? 'Quinta-feira' : dow===6 ? 'Sábado' : 'Evento especial';
   $('sTroco').value = '';
   show('vSetup');
 }
