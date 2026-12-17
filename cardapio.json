@@ -1,34 +1,174 @@
 {
- "versao": "2026-12-17-teste",
- "titulo": "quinta 17/12 (teste)",
+ "versao": "2026-12-17-teste2",
+ "titulo": "teste com combos e bomboniere",
+ "aviso": "Hoje: 15 combos Pratinho, 10 combos Coxinha e 10 combos Brownie (todos com refri). Ao vender um combo, escolha o refri.",
  "produtos": [
   {
    "id": "agua",
    "nome": "Água",
    "preco": 3,
    "cat": "bebida",
-   "ativo": true
+   "ativo": true,
+   "img": "💧"
   },
   {
    "id": "coca",
    "nome": "Coca-Cola",
    "preco": 4,
    "cat": "bebida",
-   "ativo": true
+   "ativo": true,
+   "img": "🥤"
   },
   {
    "id": "sg",
    "nome": "São Geraldo",
    "preco": 4,
    "cat": "bebida",
-   "ativo": true
+   "ativo": true,
+   "img": "🍹"
   },
   {
    "id": "cafe",
-   "nome": "Café",
+   "nome": "Café (copo)",
    "preco": 3,
    "cat": "bebida",
-   "ativo": false
+   "ativo": true,
+   "img": "☕"
+  },
+  {
+   "id": "combo-pratinho",
+   "nome": "Combo Pratinho + Refri",
+   "preco": 20,
+   "cat": "comida",
+   "ativo": true,
+   "img": "🍽️",
+   "opcoes": [
+    "Coca-Cola",
+    "São Geraldo"
+   ],
+   "rotuloOpcao": "refri"
+  },
+  {
+   "id": "combo-coxinha",
+   "nome": "Combo Coxinha + Refri",
+   "preco": 13,
+   "cat": "comida",
+   "ativo": true,
+   "img": "🍗",
+   "opcoes": [
+    "Coca-Cola",
+    "São Geraldo"
+   ],
+   "rotuloOpcao": "refri"
+  },
+  {
+   "id": "combo-brownie",
+   "nome": "Combo Brownie + Refri",
+   "preco": 15,
+   "cat": "comida",
+   "ativo": true,
+   "img": "🍫",
+   "opcoes": [
+    "Coca-Cola",
+    "São Geraldo"
+   ],
+   "rotuloOpcao": "refri"
+  },
+  {
+   "id": "halls-azul",
+   "nome": "Halls Azul (Mentol)",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🔵"
+  },
+  {
+   "id": "halls-preto",
+   "nome": "Halls Preto (Extra Forte)",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "⚫"
+  },
+  {
+   "id": "halls-verde",
+   "nome": "Halls Verde (Menta)",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🟢"
+  },
+  {
+   "id": "trident-azul",
+   "nome": "Trident Azul (Menta)",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🫧"
+  },
+  {
+   "id": "trident-verde",
+   "nome": "Trident Verde (Hortelã)",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🌿"
+  },
+  {
+   "id": "ouro-branco",
+   "nome": "Ouro Branco",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🍫"
+  },
+  {
+   "id": "azedinha-morango",
+   "nome": "Azedinha Morango",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🍓"
+  },
+  {
+   "id": "azedinha-uva",
+   "nome": "Azedinha Uva",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🍇"
+  },
+  {
+   "id": "fini",
+   "nome": "Fini",
+   "preco": 2,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🍬"
+  },
+  {
+   "id": "caramelo",
+   "nome": "Caramelo",
+   "preco": 0.5,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🍮"
+  },
+  {
+   "id": "bombom-iogurte",
+   "nome": "Bombom de Iogurte",
+   "preco": 0.2,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "🍦"
+  },
+  {
+   "id": "ice-kiss",
+   "nome": "Ice Kiss (Morango)",
+   "preco": 0.2,
+   "cat": "bomboniere",
+   "ativo": true,
+   "img": "💋"
   },
   {
    "id": "suco",
@@ -72,6 +212,5 @@
    "cat": "comida",
    "ativo": false
   }
- ],
- "aviso": "Cardápio de quinta 17/12: 10 águas e 5 refrigerantes (Coca-Cola e São Geraldo). Sem comidas."
+ ]
 }

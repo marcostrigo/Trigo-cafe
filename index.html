@@ -23,6 +23,7 @@ h2{font-size:20px;margin:18px 0 10px}
 h3{font-size:16px;margin:14px 0 8px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
 .prod{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:16px;font-weight:600;color:var(--ink);min-height:76px;position:relative}
+.prod i{display:block;font-style:normal;font-size:34px;line-height:1.1;margin-bottom:4px}.prod .op{font-size:12px;color:var(--mute);font-weight:400;display:block}
 .prod b{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:3px}
 .prod:active{transform:scale(.97)}
 .prod .n{position:absolute;top:-8px;right:-6px;background:var(--gold);color:var(--brand);border-radius:99px;min-width:26px;height:26px;font-size:15px;line-height:26px;padding:0 6px}
@@ -115,6 +116,8 @@ td.r,th.r{text-align:right}
     <div class="grid" id="gBeb"></div>
     <h3>Comidas</h3>
     <div class="grid" id="gCom"></div>
+    <h3 id="hBom">Bomboniere</h3>
+    <div class="grid" id="gBom"></div>
     <div class="box" id="carrinho">
       <div id="cItens"><p class="muted" style="text-align:center;margin:6px 0">Toque nos produtos para montar a venda</p></div>
       <div class="total" id="cTotal">R$ 0,00<small>total da venda</small></div>
@@ -194,7 +197,7 @@ td.r,th.r{text-align:right}
         <div><label for="nPreco">Preço</label><input id="nPreco" inputmode="decimal" placeholder="0,00"></div>
       </div>
       <label for="nCat">Tipo</label>
-      <select id="nCat"><option value="comida">Comida</option><option value="bebida">Bebida</option></select>
+      <select id="nCat"><option value="comida">Comida</option><option value="bebida">Bebida</option><option value="bomboniere">Bomboniere</option></select>
       <button class="btn line" id="btnAddProd" type="button">Adicionar produto</button>
       <button class="btn gold" id="btnLink" type="button">Enviar produtos e preços para a equipe</button>
       <p class="muted">Gera um link. Quem abrir o link no celular recebe a lista nova de produtos e preços.</p>
@@ -244,7 +247,7 @@ td.r,th.r{text-align:right}
 <script src="jspdf.min.js" defer></script>
 <script>
 {
-const APPV = '1.4';
+const APPV = '1.5';
 const PRODUTOS_PADRAO = [
   {id:'agua',nome:'Água',preco:3,cat:'bebida',ativo:true},
   {id:'coca',nome:'Coca-Cola',preco:4,cat:'bebida',ativo:true},
@@ -351,11 +354,13 @@ async function aparelhoId(){ let a = await kvGet('aparelho'); if (!a) { a = 'A-'
 
 /* ---------- vender ---------- */
 function renderVender(){
-  const btn = p => `<button class="prod ${carrinho[p.id]?'sel':''}" data-p="${esc(p.id)}" type="button">${esc(p.nome)}<b>${brl(p.preco)}</b>${carrinho[p.id]?`<span class="n">${carrinho[p.id].qtd}</span>`:''}</button>`;
+  const qn = id => Object.values(carrinho).filter(c=>c.base===id).reduce((s,c)=>s+c.qtd,0);
+  const btn = p => { const n = qn(p.id); return `<button class="prod ${n?'sel':''}" data-p="${esc(p.id)}" type="button">${p.img?`<i aria-hidden="true">${esc(p.img)}</i>`:''}${esc(p.nome)}<b>${brl(p.preco)}</b>${p.opcoes?.length?`<span class="op">escolher ${esc(p.rotuloOpcao||'opção')}</span>`:''}${n?`<span class="n">${n}</span>`:''}</button>`; };
   $('avisoCard').classList.toggle('hide', !cfg.avisoCardapio); $('avisoCard').textContent = cfg.avisoCardapio || '';
   const at = prods().filter(p=>p.ativo);
   $('gBeb').innerHTML = at.filter(p=>p.cat==='bebida').map(btn).join('') || '<p class="muted">Nenhuma bebida cadastrada</p>';
-  $('gCom').innerHTML = (at.filter(p=>p.cat!=='bebida').map(btn).join('') || '<p class="muted" style="grid-column:1/-1;margin:0">Sem comidas hoje</p>') + '<button class="prod outro" data-p="__outro" type="button">Outro item<b>digitar</b></button>';
+  const bom = at.filter(p=>p.cat==='bomboniere'); $('gBom').innerHTML = bom.map(btn).join(''); $('hBom').classList.toggle('hide', !bom.length); $('gBom').classList.toggle('hide', !bom.length);
+  $('gCom').innerHTML = (at.filter(p=>p.cat==='comida').map(btn).join('') || '<p class="muted" style="grid-column:1/-1;margin:0">Sem comidas hoje</p>') + '<button class="prod outro" data-p="__outro" type="button">Outro item<b>digitar</b></button>';
   renderCarrinho();
 }
 function totalCarrinho(){ return r2(Object.values(carrinho).reduce((s,i)=>s+i.preco*i.qtd,0)); }
@@ -371,7 +376,7 @@ function renderCarrinho(){
   $('btnSalvar').disabled = !(itens.length && forma);
   $('btnSalvar').textContent = itens.length && forma ? (forma==='cortesia' ? 'Salvar cortesia' : `Salvar venda de ${brl(t)} no ${FORMAS[forma]}`) : 'Salvar venda';
 }
-function addItem(p){ const c = carrinho[p.id] || (carrinho[p.id] = {pid:p.id, nome:p.nome, preco:p.preco, qtd:0}); c.qtd++; renderVender(); }
+function addItem(p, op){ const k = op ? p.id+'|'+op : p.id; const c = carrinho[k] || (carrinho[k] = {pid:k, base:p.id, nome: op ? p.nome+' ('+op+')' : p.nome, preco:p.preco, qtd:0}); c.qtd++; renderVender(); }
 document.addEventListener('click', async e => {
   const pb = e.target.closest('.prod'); if (pb && $('vVender').contains(pb)) {
     const id = pb.dataset.p;
@@ -380,7 +385,9 @@ document.addEventListener('click', async e => {
       if (r.i===0 && r.vals.oNome.trim()) addItem({id:'outro-'+semAcento(r.vals.oNome.trim().toLowerCase()).replace(/\W+/g,'-'), nome:r.vals.oNome.trim()+' (outro)', preco:r2(num(r.vals.oPreco))});
       return;
     }
-    const p = prods().find(x=>x.id===id); if (p) addItem(p); return;
+    const p = prods().find(x=>x.id===id); if (!p) return;
+    if (p.opcoes?.length) { const r = await dialog(`<h2>${esc(p.nome)}</h2><p>Qual ${esc(p.rotuloOpcao||'opção')}?</p>`, [...p.opcoes.map(o=>({t:o,cls:'gold'})), {t:'Cancelar',cls:'line'}]); if (r.i < p.opcoes.length) addItem(p, p.opcoes[r.i]); return; }
+    addItem(p); return;
   }
   const m = e.target.closest('[data-m]'); if (m) { const c = carrinho[m.dataset.m]; if (c && --c.qtd<=0) delete carrinho[m.dataset.m]; renderVender(); return; }
   const a = e.target.closest('[data-a]'); if (a) { const c = carrinho[a.dataset.a]; if (c) c.qtd++; renderVender(); return; }
@@ -653,7 +660,7 @@ $('btnAddProd').onclick = async () => {
 function b64u(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function unb64u(s){ s = s.replace(/-/g,'+').replace(/_/g,'/'); while (s.length%4) s+='='; return decodeURIComponent(escape(atob(s))); }
 $('btnLink').onclick = () => {
-  const pac = {v:1, t:new Date().toISOString(), p:prods().map(p=>[p.id,p.nome,p.preco,p.cat==='bebida'?'b':'c',p.ativo?1:0])};
+  const pac = {v:1, t:new Date().toISOString(), p:prods().map(p=>[p.id,p.nome,p.preco,p.cat==='bebida'?'b':p.cat==='bomboniere'?'m':'c',p.ativo?1:0,p.img||'',p.opcoes||null,p.rotuloOpcao||''])};
   const url = location.origin + location.pathname + '#cfg' + b64u(JSON.stringify(pac));
   $('linkTxt').value = url; $('linkBox').classList.remove('hide');
 };
@@ -680,7 +687,7 @@ async function verLinkCfg(){
   history.replaceState(null, '', location.pathname);
   try {
     const pac = JSON.parse(unb64u(h.slice(4)));
-    const novos = pac.p.map(a=>({id:a[0], nome:a[1], preco:a[2], cat:a[3]==='b'?'bebida':'comida', ativo:!!a[4]}));
+    const novos = pac.p.map(a=>({id:a[0], nome:a[1], preco:a[2], cat:a[3]==='b'?'bebida':a[3]==='m'?'bomboniere':'comida', ativo:!!a[4], img:a[5]||'', opcoes:a[6]||null, rotuloOpcao:a[7]||''}));
     const at = novos.filter(p=>p.ativo);
     const r = await dialog(`<h2>Novos produtos e preços</h2><p>O Marcos enviou a lista atualizada:</p><table>${at.map(p=>`<tr><td>${esc(p.nome)}</td><td class="r">${brl(p.preco)}</td></tr>`).join('')}</table>`, [{t:'Atualizar meu app',cls:'gold'},{t:'Agora não',cls:'line'}]);
     if (r.i===0) { cfg.produtos = novos; cfg.origem = pac.t; await salvarCfg(); toast('Produtos e preços atualizados'); if (viewAtual==='vVender') renderVender(); }
@@ -693,7 +700,7 @@ async function buscarCardapio(){
     const r = await fetch('cardapio.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) return;
     const c = await r.json(); if (!c || !Array.isArray(c.produtos) || !c.versao) return;
     if (cfg.versaoCardapio === c.versao) return;
-    cfg.produtos = c.produtos.map(p=>({id:String(p.id), nome:String(p.nome), preco:Number(p.preco)||0, cat:p.cat==='bebida'?'bebida':'comida', ativo:p.ativo!==false}));
+    cfg.produtos = c.produtos.map(p=>({id:String(p.id), nome:String(p.nome), preco:Number(p.preco)||0, cat:['bebida','bomboniere'].includes(p.cat)?p.cat:'comida', ativo:p.ativo!==false, img:p.img?String(p.img):'', opcoes:Array.isArray(p.opcoes)?p.opcoes.map(String):null, rotuloOpcao:p.rotuloOpcao?String(p.rotuloOpcao):''}));
     cfg.avisoCardapio = c.aviso || '';     cfg.versaoCardapio = c.versao; await salvarCfg();
     toast('Cardápio atualizado' + (c.titulo ? ': ' + c.titulo : ''));
     if (viewAtual==='vVender') renderVender(); if (viewAtual==='vAdmin') renderAdmin();
