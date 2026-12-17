@@ -1,25 +1,25 @@
 {
- "versao": "2026-12-17-teste3",
- "titulo": "teste com combos e bomboniere",
- "aviso": "Hoje: 15 combos Pratinho, 10 combos Coxinha e 10 combos Brownie (todos com refri). Ao vender um combo, escolha o refri.",
+ "versao": "2026-12-17-quinta",
+ "titulo": "quinta 17/12",
+ "aviso": "Quinta 17/12: 12 marmitas (só com refri), 10 coxinhas e 10 brownies (avulso ou com refri). No combo e nas balas, o app pergunta o refri ou o sabor.",
  "produtos": [
   {
    "id": "agua",
-   "nome": "Água",
+   "nome": "Água 500 ml",
    "preco": 3,
    "cat": "bebida",
    "ativo": true
   },
   {
    "id": "coca",
-   "nome": "Coca-Cola",
+   "nome": "Coca-Cola / Coca Zero",
    "preco": 4,
    "cat": "bebida",
    "ativo": true
   },
   {
    "id": "sg",
-   "nome": "São Geraldo",
+   "nome": "São Geraldo 200 ml",
    "preco": 4,
    "cat": "bebida",
    "ativo": true
@@ -33,74 +33,78 @@
   },
   {
    "id": "combo-pratinho",
-   "nome": "Combo Pratinho + Refri",
+   "nome": "Marmita (pratinho) + refri",
    "preco": 20,
    "cat": "comida",
    "ativo": true,
    "opcoes": [
-    "Coca-Cola",
+    "Coca",
     "São Geraldo"
    ],
    "rotuloOpcao": "refri"
   },
   {
+   "id": "coxinha",
+   "nome": "Coxinha",
+   "preco": 10,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
    "id": "combo-coxinha",
-   "nome": "Combo Coxinha + Refri",
+   "nome": "Coxinha + refri",
    "preco": 13,
    "cat": "comida",
    "ativo": true,
    "opcoes": [
-    "Coca-Cola",
+    "Coca",
     "São Geraldo"
    ],
    "rotuloOpcao": "refri"
   },
   {
+   "id": "brownie",
+   "nome": "Brownie",
+   "preco": 12,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
    "id": "combo-brownie",
-   "nome": "Combo Brownie + Refri",
+   "nome": "Brownie + refri",
    "preco": 15,
    "cat": "comida",
    "ativo": true,
    "opcoes": [
-    "Coca-Cola",
+    "Coca",
     "São Geraldo"
    ],
    "rotuloOpcao": "refri"
   },
   {
-   "id": "halls-azul",
-   "nome": "Halls Azul (Mentol)",
+   "id": "halls",
+   "nome": "Halls",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true
+   "ativo": true,
+   "opcoes": [
+    "Mentol",
+    "Extra Forte",
+    "Menta"
+   ],
+   "rotuloOpcao": "sabor"
   },
   {
-   "id": "halls-preto",
-   "nome": "Halls Preto (Extra Forte)",
+   "id": "trident",
+   "nome": "Trident",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true
-  },
-  {
-   "id": "halls-verde",
-   "nome": "Halls Verde (Menta)",
-   "preco": 3,
-   "cat": "bomboniere",
-   "ativo": true
-  },
-  {
-   "id": "trident-azul",
-   "nome": "Trident Azul (Menta)",
-   "preco": 3,
-   "cat": "bomboniere",
-   "ativo": true
-  },
-  {
-   "id": "trident-verde",
-   "nome": "Trident Verde (Hortelã)",
-   "preco": 3,
-   "cat": "bomboniere",
-   "ativo": true
+   "ativo": true,
+   "opcoes": [
+    "Hortelã",
+    "Menta"
+   ],
+   "rotuloOpcao": "sabor"
   },
   {
    "id": "ouro-branco",
@@ -110,43 +114,41 @@
    "ativo": true
   },
   {
-   "id": "azedinha-morango",
-   "nome": "Azedinha Morango",
+   "id": "azedinha",
+   "nome": "Azedinha",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true
-  },
-  {
-   "id": "azedinha-uva",
-   "nome": "Azedinha Uva",
-   "preco": 3,
-   "cat": "bomboniere",
-   "ativo": true
+   "ativo": true,
+   "opcoes": [
+    "Uva",
+    "Morango"
+   ],
+   "rotuloOpcao": "sabor"
   },
   {
    "id": "fini",
-   "nome": "Fini",
+   "nome": "Fini Tubes Morango",
    "preco": 2,
    "cat": "bomboniere",
    "ativo": true
   },
   {
    "id": "caramelo",
-   "nome": "Caramelo",
+   "nome": "Caramelo meio a meio",
    "preco": 0.5,
    "cat": "bomboniere",
    "ativo": true
   },
   {
-   "id": "bombom-iogurte",
-   "nome": "Bombom de Iogurte",
+   "id": "bala-iogurte",
+   "nome": "Bala de iogurte",
    "preco": 0.2,
    "cat": "bomboniere",
    "ativo": true
   },
   {
-   "id": "ice-kiss",
-   "nome": "Ice Kiss (Morango)",
+   "id": "skyses",
+   "nome": "Bombom Skyses",
    "preco": 0.2,
    "cat": "bomboniere",
    "ativo": true
@@ -156,13 +158,6 @@
    "nome": "Suco",
    "preco": 5,
    "cat": "bebida",
-   "ativo": false
-  },
-  {
-   "id": "coxinha",
-   "nome": "Coxinha",
-   "preco": 12,
-   "cat": "comida",
    "ativo": false
   },
   {
