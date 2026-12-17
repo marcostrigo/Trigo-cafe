@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-17-teste2",
+ "versao": "2026-12-17-teste3",
  "titulo": "teste com combos e bomboniere",
  "aviso": "Hoje: 15 combos Pratinho, 10 combos Coxinha e 10 combos Brownie (todos com refri). Ao vender um combo, escolha o refri.",
  "produtos": [
@@ -8,32 +8,28 @@
    "nome": "Água",
    "preco": 3,
    "cat": "bebida",
-   "ativo": true,
-   "img": "💧"
+   "ativo": true
   },
   {
    "id": "coca",
    "nome": "Coca-Cola",
    "preco": 4,
    "cat": "bebida",
-   "ativo": true,
-   "img": "🥤"
+   "ativo": true
   },
   {
    "id": "sg",
    "nome": "São Geraldo",
    "preco": 4,
    "cat": "bebida",
-   "ativo": true,
-   "img": "🍹"
+   "ativo": true
   },
   {
    "id": "cafe",
    "nome": "Café (copo)",
    "preco": 3,
    "cat": "bebida",
-   "ativo": true,
-   "img": "☕"
+   "ativo": true
   },
   {
    "id": "combo-pratinho",
@@ -41,7 +37,6 @@
    "preco": 20,
    "cat": "comida",
    "ativo": true,
-   "img": "🍽️",
    "opcoes": [
     "Coca-Cola",
     "São Geraldo"
@@ -54,7 +49,6 @@
    "preco": 13,
    "cat": "comida",
    "ativo": true,
-   "img": "🍗",
    "opcoes": [
     "Coca-Cola",
     "São Geraldo"
@@ -67,7 +61,6 @@
    "preco": 15,
    "cat": "comida",
    "ativo": true,
-   "img": "🍫",
    "opcoes": [
     "Coca-Cola",
     "São Geraldo"
@@ -79,96 +72,84 @@
    "nome": "Halls Azul (Mentol)",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🔵"
+   "ativo": true
   },
   {
    "id": "halls-preto",
    "nome": "Halls Preto (Extra Forte)",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "⚫"
+   "ativo": true
   },
   {
    "id": "halls-verde",
    "nome": "Halls Verde (Menta)",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🟢"
+   "ativo": true
   },
   {
    "id": "trident-azul",
    "nome": "Trident Azul (Menta)",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🫧"
+   "ativo": true
   },
   {
    "id": "trident-verde",
    "nome": "Trident Verde (Hortelã)",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🌿"
+   "ativo": true
   },
   {
    "id": "ouro-branco",
    "nome": "Ouro Branco",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🍫"
+   "ativo": true
   },
   {
    "id": "azedinha-morango",
    "nome": "Azedinha Morango",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🍓"
+   "ativo": true
   },
   {
    "id": "azedinha-uva",
    "nome": "Azedinha Uva",
    "preco": 3,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🍇"
+   "ativo": true
   },
   {
    "id": "fini",
    "nome": "Fini",
    "preco": 2,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🍬"
+   "ativo": true
   },
   {
    "id": "caramelo",
    "nome": "Caramelo",
    "preco": 0.5,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🍮"
+   "ativo": true
   },
   {
    "id": "bombom-iogurte",
    "nome": "Bombom de Iogurte",
    "preco": 0.2,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "🍦"
+   "ativo": true
   },
   {
    "id": "ice-kiss",
    "nome": "Ice Kiss (Morango)",
    "preco": 0.2,
    "cat": "bomboniere",
-   "ativo": true,
-   "img": "💋"
+   "ativo": true
   },
   {
    "id": "suco",
