@@ -1,12 +1,19 @@
 {
- "versao": "2026-12-17-quinta-3",
- "titulo": "quinta 17/12",
- "aviso": "Quinta 17/12: 12 marmitas (só com refri), 10 coxinhas e 10 brownies (avulso ou com refri). No combo e nas balas, o app pergunta o refri ou o sabor.",
+ "versao": "2026-12-20-1",
+ "titulo": "cardápio de 20/12",
+ "aviso": "Hoje: 10 pratinhos de vatapá e 20 pratinhos de creme de galinha (R$ 20 cada). Novos: água com gás, cuscuz, sobremesa e Sonho de Valsa.",
  "produtos": [
   {
    "id": "agua",
    "nome": "Água 500 ml",
    "preco": 3,
+   "cat": "bebida",
+   "ativo": true
+  },
+  {
+   "id": "agua-gas",
+   "nome": "Água com gás",
+   "preco": 4,
    "cat": "bebida",
    "ativo": true
   },
@@ -25,6 +32,13 @@
    "ativo": true
   },
   {
+   "id": "suco",
+   "nome": "Suco",
+   "preco": 5,
+   "cat": "bebida",
+   "ativo": true
+  },
+  {
    "id": "cafe",
    "nome": "Café (copo)",
    "preco": 3,
@@ -32,54 +46,46 @@
    "ativo": true
   },
   {
-   "id": "combo-pratinho",
-   "nome": "Marmita (pratinho) + refri",
+   "id": "pratinho-vatapa",
+   "nome": "Pratinho de vatapá",
    "preco": 20,
-   "cat": "comida",
-   "ativo": true,
-   "opcoes": [
-    "Coca",
-    "São Geraldo"
-   ],
-   "rotuloOpcao": "refri"
-  },
-  {
-   "id": "coxinha",
-   "nome": "Coxinha",
-   "preco": 10,
    "cat": "comida",
    "ativo": true
   },
   {
-   "id": "combo-coxinha",
-   "nome": "Coxinha + refri",
-   "preco": 13,
+   "id": "pratinho-creme-galinha",
+   "nome": "Pratinho de creme de galinha",
+   "preco": 20,
    "cat": "comida",
-   "ativo": true,
-   "opcoes": [
-    "Coca",
-    "São Geraldo"
-   ],
-   "rotuloOpcao": "refri"
+   "ativo": true
   },
   {
-   "id": "brownie",
-   "nome": "Brownie",
+   "id": "salgado",
+   "nome": "Salgado de forno",
+   "preco": 8,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
+   "id": "sanduiche",
+   "nome": "Sanduíche natural",
+   "preco": 8,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
+   "id": "cuscuz",
+   "nome": "Cuscuz",
+   "preco": 8,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
+   "id": "sobremesa",
+   "nome": "Sobremesa",
    "preco": 12,
    "cat": "comida",
    "ativo": true
-  },
-  {
-   "id": "combo-brownie",
-   "nome": "Brownie + refri",
-   "preco": 15,
-   "cat": "comida",
-   "ativo": true,
-   "opcoes": [
-    "Coca",
-    "São Geraldo"
-   ],
-   "rotuloOpcao": "refri"
   },
   {
    "id": "halls",
@@ -112,6 +118,63 @@
    "preco": 3,
    "cat": "bomboniere",
    "ativo": true
+  },
+  {
+   "id": "sonho-valsa",
+   "nome": "Sonho de Valsa",
+   "preco": 3,
+   "cat": "bomboniere",
+   "ativo": true
+  },
+  {
+   "id": "combo-pratinho",
+   "nome": "Marmita (pratinho) + refri",
+   "preco": 20,
+   "cat": "comida",
+   "ativo": false,
+   "opcoes": [
+    "Coca",
+    "São Geraldo"
+   ],
+   "rotuloOpcao": "refri"
+  },
+  {
+   "id": "coxinha",
+   "nome": "Coxinha",
+   "preco": 10,
+   "cat": "comida",
+   "ativo": false
+  },
+  {
+   "id": "combo-coxinha",
+   "nome": "Coxinha + refri",
+   "preco": 13,
+   "cat": "comida",
+   "ativo": false,
+   "opcoes": [
+    "Coca",
+    "São Geraldo"
+   ],
+   "rotuloOpcao": "refri"
+  },
+  {
+   "id": "brownie",
+   "nome": "Brownie",
+   "preco": 12,
+   "cat": "comida",
+   "ativo": false
+  },
+  {
+   "id": "combo-brownie",
+   "nome": "Brownie + refri",
+   "preco": 15,
+   "cat": "comida",
+   "ativo": false,
+   "opcoes": [
+    "Coca",
+    "São Geraldo"
+   ],
+   "rotuloOpcao": "refri"
   },
   {
    "id": "azedinha",
@@ -152,27 +215,6 @@
    "preco": 0.2,
    "cat": "bomboniere",
    "ativo": true
-  },
-  {
-   "id": "suco",
-   "nome": "Suco",
-   "preco": 5,
-   "cat": "bebida",
-   "ativo": false
-  },
-  {
-   "id": "salgado",
-   "nome": "Salgado",
-   "preco": 8,
-   "cat": "comida",
-   "ativo": false
-  },
-  {
-   "id": "sanduiche",
-   "nome": "Sanduíche",
-   "preco": 8,
-   "cat": "comida",
-   "ativo": false
   },
   {
    "id": "bolo",
