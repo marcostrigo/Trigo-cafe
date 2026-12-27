@@ -1,7 +1,7 @@
 {
- "versao": "2026-12-20-1",
- "titulo": "cardápio de 20/12",
- "aviso": "Hoje: 10 pratinhos de vatapá e 20 pratinhos de creme de galinha (R$ 20 cada). Novos: água com gás, cuscuz, sobremesa e Sonho de Valsa.",
+ "versao": "2026-12-27-1",
+ "titulo": "cardápio de 27/12",
+ "aviso": "Hoje: 12 vatapá e creme (R$ 20), 12 salgados de forno, 5 cuscuz com carne moída, 12 fatias de bolo mole (R$ 6), 5 sobremesas (R$ 10) e 6 sucos.",
  "produtos": [
   {
    "id": "agua",
@@ -46,18 +46,25 @@
    "ativo": true
   },
   {
+   "id": "vatapa-creme",
+   "nome": "Vatapá e creme",
+   "preco": 20,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
    "id": "pratinho-vatapa",
    "nome": "Pratinho de vatapá",
    "preco": 20,
    "cat": "comida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "pratinho-creme-galinha",
    "nome": "Pratinho de creme de galinha",
    "preco": 20,
    "cat": "comida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "salgado",
@@ -71,19 +78,26 @@
    "nome": "Sanduíche natural",
    "preco": 8,
    "cat": "comida",
-   "ativo": true
+   "ativo": false
   },
   {
    "id": "cuscuz",
-   "nome": "Cuscuz",
+   "nome": "Cuscuz com carne moída",
    "preco": 8,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
+   "id": "bolo",
+   "nome": "Bolo mole (fatia)",
+   "preco": 6,
    "cat": "comida",
    "ativo": true
   },
   {
    "id": "sobremesa",
    "nome": "Sobremesa",
-   "preco": 12,
+   "preco": 10,
    "cat": "comida",
    "ativo": true
   },
@@ -215,13 +229,6 @@
    "preco": 0.2,
    "cat": "bomboniere",
    "ativo": true
-  },
-  {
-   "id": "bolo",
-   "nome": "Bolo (fatia)",
-   "preco": 12,
-   "cat": "comida",
-   "ativo": false
   },
   {
    "id": "feijoada",
