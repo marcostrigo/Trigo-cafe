@@ -1,7 +1,7 @@
 {
- "versao": "2026-12-27-1",
+ "versao": "2026-12-27-2",
  "titulo": "cardápio de 27/12",
- "aviso": "Hoje: 12 vatapá e creme (R$ 20), 12 salgados de forno, 5 cuscuz com carne moída, 12 fatias de bolo mole (R$ 6), 5 sobremesas (R$ 10) e 6 sucos.",
+ "aviso": "Hoje: 12 vatapá e creme (R$ 20), 12 salgados de forno, 5 cuscuz com carne moída, 12 fatias de bolo mole (R$ 6), 20 brownies (R$ 12), 5 sobremesas (R$ 10) e 6 sucos.",
  "produtos": [
   {
    "id": "agua",
@@ -95,6 +95,13 @@
    "ativo": true
   },
   {
+   "id": "brownie",
+   "nome": "Brownie",
+   "preco": 12,
+   "cat": "comida",
+   "ativo": true
+  },
+  {
    "id": "sobremesa",
    "nome": "Sobremesa",
    "preco": 10,
@@ -170,13 +177,6 @@
     "São Geraldo"
    ],
    "rotuloOpcao": "refri"
-  },
-  {
-   "id": "brownie",
-   "nome": "Brownie",
-   "preco": 12,
-   "cat": "comida",
-   "ativo": false
   },
   {
    "id": "combo-brownie",
